@@ -1,0 +1,592 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ozini sinab kor</title>
+
+<style>
+:root {
+  --bg: #f5f3ff;
+  --panel: #ffffff;
+  --text: #242044;
+  --muted: #8885a5;
+  --accent: #7657ed;
+  --accent2: #b45cff;
+  --task: #f0edff;
+  --border: #e9e4ff;
+  --shadow: 0 12px 35px rgba(100,75,180,.12);
+}
+
+body.night {
+  --bg: #101020;
+  --panel: #1c1b32;
+  --text: #f7f4ff;
+  --muted: #aaa5c5;
+  --accent: #a18aff;
+  --accent2: #d16cff;
+  --task: #292544;
+  --border: #393252;
+  --shadow: 0 12px 35px rgba(0,0,0,.3);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  padding: 35px 18px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', sans-serif;
+  transition: .4s;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 950px;
+  margin: auto;
+}
+
+/* HEADER */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 45px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.logo small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.theme {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 22px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.theme:hover {
+  transform: rotate(20deg);
+}
+
+/* HERO */
+
+.hero {
+  margin-bottom: 35px;
+}
+
+.hero-label {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 30px;
+  background: var(--task);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 17px;
+}
+
+.hero h1 {
+  font-size: clamp(35px, 7vw, 62px);
+  line-height: 1.08;
+  letter-spacing: -3px;
+  max-width: 650px;
+}
+
+.hero h1 span {
+  color: var(--accent);
+}
+
+.hero p {
+  color: var(--muted);
+  margin-top: 15px;
+  font-size: 15px;
+}
+
+/* STATISTICS */
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  position: relative;
+  padding: 24px;
+  border-radius: 23px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.stat-card::after {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  right: -25px;
+  bottom: -35px;
+  background: var(--task);
+}
+
+.stat-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.stat-value {
+  font-size: 42px;
+  font-weight: 900;
+  margin-top: 8px;
+  color: var(--accent);
+  position: relative;
+  z-index: 1;
+}
+
+.stat-icon {
+  position: absolute;
+  right: 20px;
+  top: 23px;
+  font-size: 26px;
+}
+
+/* GAME SECTION */
+
+.game {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.info-panel {
+  background: linear-gradient(145deg,#7657ed,#ad58ed);
+  color: white;
+  border-radius: 27px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 320px;
+  overflow: hidden;
+  position: relative;
+}
+
+.info-panel::after {
+  content: "✦";
+  position: absolute;
+  font-size: 170px;
+  opacity: .12;
+  right: -10px;
+  bottom: -55px;
+}
+
+.info-panel h2 {
+  font-size: 30px;
+  line-height: 1.2;
+  position: relative;
+  z-index: 1;
+}
+
+.info-panel p {
+  margin-top: 15px;
+  line-height: 1.7;
+  color: rgba(255,255,255,.8);
+  font-size: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.info-bottom {
+  font-size: 13px;
+  font-weight: 800;
+  position: relative;
+  z-index: 1;
+}
+
+/* TASK CARD */
+
+.task-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 27px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 320px;
+}
+
+.task-number {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.task-icon {
+  width: 65px;
+  height: 65px;
+  background: var(--task);
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  margin: 20px 0;
+}
+
+#taskBox {
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.5;
+  min-height: 65px;
+}
+
+.task-card.new-task .task-icon {
+  animation: pop .4s ease;
+}
+
+.task-card.new-task #taskBox {
+  animation: appear .35s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(.6) rotate(-10deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* BUTTONS */
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+button.action {
+  flex: 1;
+  border: none;
+  border-radius: 14px;
+  padding: 16px 10px;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+button.action:hover:not(:disabled) {
+  transform: translateY(-4px);
+}
+
+#newBtn {
+  background: var(--accent);
+  color: white;
+}
+
+#doneBtn {
+  background: #15a778;
+  color: white;
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  margin-top: 35px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* MOBILE */
+
+@media(max-width:650px) {
+  body {
+    padding: 23px 15px;
+  }
+
+  header {
+    margin-bottom: 35px;
+  }
+
+  .game {
+    grid-template-columns: 1fr;
+  }
+
+  .info-panel {
+    min-height: 210px;
+  }
+
+  .task-card {
+    min-height: 290px;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+}
+
+@media(max-width:380px) {
+  .actions {
+    flex-direction: column;
+  }
+
+  .stat-card {
+    padding: 17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <div class="logo">
+    LUCKY<span>QUEST.</span>
+    <small>YOUR DAILY CHALLENGE</small>
+  </div>
+
+  <button class="theme" id="themeBtn">🌙</button>
+</header>
+
+<section class="hero">
+  <div class="hero-label">✦ LEVEL UP YOUR DAY</div>
+
+  <h1>
+    Bugun o'zingning
+    <span>eng yaxshi</span>
+    versiyang bo'l!
+  </h1>
+
+  <p>Har kuni yangi imkoniyat. Har bir vazifa — yangi yutuq.</p>
+</section>
+
+<section class="stats">
+
+  <div class="stat-card">
+    <div class="stat-title">TOTAL POINTS</div>
+    <div class="stat-value" id="score">0</div>
+    <div class="stat-icon">⚡</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-title">BEST RECORD</div>
+    <div class="stat-value" id="best">0</div>
+    <div class="stat-icon">🏆</div>
+  </div>
+
+</section>
+
+<section class="game">
+
+  <div class="info-panel">
+    <div>
+      <h2>Ready for a new challenge?</h2>
+      <p>
+        O'zingni sinab ko'r, yangi narsalarni o'rgan
+        va har bir topshiriq uchun ball to'pla!
+      </p>
+    </div>
+
+    <div class="info-bottom">
+      ✨ SMALL STEPS. BIG RESULTS.
+    </div>
+  </div>
+
+  <div class="task-card" id="taskCard">
+
+    <div class="task-number">YOUR NEXT MISSION / 001</div>
+
+    <div class="task-icon">🎯</div>
+
+    <div id="taskBox">
+      Yangi topshiriqni olishga tayyormisan?
+    </div>
+
+    <div class="actions">
+      <button class="action" id="newBtn">
+        ↻ Yangi vazifa
+      </button>
+
+      <button class="action" id="doneBtn" disabled>
+        ✓ Bajardim
+      </button>
+    </div>
+
+  </div>
+
+</section>
+
+<footer>
+  MADE WITH ✦ FOR YOUR BEST DAY
+</footer>
+
+</div>
+
+<script>
+
+// TASKS
+
+const tasks = [
+  "10 ta otjimaniya qil",
+  "Bir stakan suv ich",
+  "Xonangni 5 daqiqa yig'ishtir",
+  "Do'stingga yaxshi so'z yoz",
+  "20 soniya plank tur",
+  "Bugun o'rgangan bir narsangni ayt",
+  "5 daqiqa kitob o'qi",
+  "Derazani ochib, 10 marta chuqur nafas ol",
+  "Bitta yangi inglizcha so'z yodla",
+  "Oyingga yordam ber",
+  "Telefoningni 10 daqiqa qo'yib tur",
+  "Kichik bir rasm chiz",
+  "5 marta sakra",
+  "Stolingni tartibga keltir",
+  "30 soniya ko'zingni yumib dam ol",
+  "3 ta inglizcha so'z ayt",
+  "Yuzingni sovuqroq suv bilan yuv",
+  "Sevimli qo'shig'ingni tingla",
+  "10 marta o'tirib-tur",
+  "Bir dona meva ye",
+  "Bugungi kun uchun bitta maqsad yoz",
+  "5 daqiqa tashqarida sayr qil"
+];
+
+// VARIABLES
+
+let score = 0;
+let best = Number(localStorage.getItem("best")) || 0;
+let taskGiven = false;
+let taskDone = false;
+
+const scoreEl = document.getElementById("score");
+const bestEl = document.getElementById("best");
+const taskBox = document.getElementById("taskBox");
+const taskCard = document.getElementById("taskCard");
+
+const newBtn = document.getElementById("newBtn");
+const doneBtn = document.getElementById("doneBtn");
+const themeBtn = document.getElementById("themeBtn");
+
+bestEl.textContent = best;
+
+// THEME
+
+if(localStorage.getItem("theme") === "night") {
+  document.body.classList.add("night");
+}
+
+function updateTheme() {
+  themeBtn.textContent =
+    document.body.classList.contains("night") ? "☀️" : "🌙";
+}
+
+updateTheme();
+
+themeBtn.addEventListener("click", () => {
+  document.body.classList.toggle("night");
+
+  localStorage.setItem(
+    "theme",
+    document.body.classList.contains("night") ? "night" : "day"
+  );
+
+  updateTheme();
+});
+
+// NEW TASK
+
+newBtn.addEventListener("click", () => {
+
+  const random = Math.floor(Math.random() * tasks.length);
+
+  taskBox.textContent = tasks[random];
+
+  taskGiven = true;
+  taskDone = false;
+
+  doneBtn.disabled = false;
+
+  taskCard.classList.remove("new-task");
+
+  void taskCard.offsetWidth;
+
+  taskCard.classList.add("new-task");
+
+});
+
+// COMPLETE TASK
+
+doneBtn.addEventListener("click", () => {
+
+  if(taskGiven && !taskDone) {
+
+    score++;
+    scoreEl.textContent = score;
+
+    if(score > best) {
+      best = score;
+      bestEl.textContent = best;
+
+      localStorage.setItem("best", best);
+    }
+
+    taskDone = true;
+    doneBtn.disabled = true;
+
+    taskBox.textContent =
+      "MISSION COMPLETED! 🎉 Ajoyib! Sen uddalading!";
+  }
+
+});
+
+</script>
+
+</body>
+</html>
